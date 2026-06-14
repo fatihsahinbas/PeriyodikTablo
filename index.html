@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a0f1e" />
+  <meta name="description" content="İnteraktif Periyodik Tablo — elementler, özellikleri ve gerçek hayat kullanımları" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Periyodik Tablo" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Elementler — Periyodik Tablo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-block">
+        <span class="logo-atom">⬡</span>
+        <span class="logo-text">Element<em>ler</em></span>
+      </div>
+      <div class="header-controls">
+        <input type="search" id="searchInput" placeholder="Element ara…" autocomplete="off" />
+        <div class="legend-toggle" id="legendBtn" title="Renk Açıklaması">⊞</div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">Tümü</button>
+      <button class="filter-btn" data-filter="alkali-metal">Alkali Metal</button>
+      <button class="filter-btn" data-filter="alkaline-earth">Toprak Alkali</button>
+      <button class="filter-btn" data-filter="transition-metal">Geçiş Metali</button>
+      <button class="filter-btn" data-filter="post-transition">Post-Geçiş</button>
+      <button class="filter-btn" data-filter="metalloid">Metaloit</button>
+      <button class="filter-btn" data-filter="nonmetal">Ametal</button>
+      <button class="filter-btn" data-filter="halogen">Halojen</button>
+      <button class="filter-btn" data-filter="noble-gas">Soy Gaz</button>
+      <button class="filter-btn" data-filter="lanthanide">Lantanit</button>
+      <button class="filter-btn" data-filter="actinide">Aktinit</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="table-wrapper">
+      <div id="periodicTable" class="periodic-grid"></div>
+      <div class="lanthanide-row-label">Lantanitler</div>
+      <div id="lanthanideRow" class="f-block-row"></div>
+      <div class="lanthanide-row-label">Aktinitlere</div>
+      <div id="actinideRow" class="f-block-row"></div>
+    </div>
+  </main>
+
+  <!-- Legend Overlay -->
+  <div class="legend-overlay" id="legendOverlay">
+    <div class="legend-card">
+      <div class="legend-header">Renk Kodları <button class="close-btn" id="closeLegend">✕</button></div>
+      <div class="legend-grid" id="legendGrid"></div>
+    </div>
+  </div>
+
+  <!-- Element Detail Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="elementModal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- PWA Install Banner -->
+  <div class="install-banner" id="installBanner">
+    <span>📱 Bu uygulamayı telefonuna yükle</span>
+    <button id="installBtn">Yükle</button>
+    <button class="dismiss-btn" id="dismissInstall">✕</button>
+  </div>
+
+  <script src="elements.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
